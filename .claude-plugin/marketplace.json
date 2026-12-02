@@ -1,5 +1,5 @@
 {
-  "name": "claude-code-mods",
+  "name": "save-my-project",
   "owner": { "name": "orionch" },
   "plugins": [
     {
@@ -11,6 +11,11 @@
       "name": "compact-relay",
       "source": "./compact-relay",
       "description": "In a hand-off (unattended) session, compacts the context early between turns and resumes the work; adds a keep-list to every compaction."
+    },
+    {
+      "name": "usage-guard",
+      "source": "./usage-guard",
+      "description": "Before the usage limit: at 97% asks the model to save its state, at 99% blocks every tool except saving ones. Needs the bundled status line script."
     }
   ]
 }

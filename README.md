@@ -1,11 +1,14 @@
-# claude-code-mods
+# save-my-project
 
-Small [Claude Code](https://claude.com/claude-code) mods (plugins with hooks modules). One folder per mod, each with `.claude-plugin/plugin.json`, `hooks/`, `contract/` (state types) and `tests/`.
+Claude Code mods that keep long sessions from losing work: compact early, save before the usage limit, keep the transcript readable.
+
+One folder per mod, each with `.claude-plugin/plugin.json`, `hooks/` and `tests/` (diff-oneline and compact-relay also have `contract/` state types).
 
 | Mod | What it does |
 |---|---|
 | [`diff-oneline`](diff-oneline/) | Compact tool rows and diffs. |
 | [`compact-relay`](compact-relay/) | Early context compaction for hand-off (unattended) sessions. |
+| [`usage-guard`](usage-guard/) | Saves state at 97% of the usage limit, blocks non-saving tools at 99%. |
 
 ## diff-oneline
 - **Before**: every tool call prints a multi-line block (command, output, full diff).
@@ -14,6 +17,10 @@ Small [Claude Code](https://claude.com/claude-code) mods (plugins with hooks mod
 ## compact-relay
 - **Before**: a long job you leave running fills the context, the engine compacts at a bad moment (or not at all), and the session may stall.
 - **After**: when you hand work off ("going home, finish it on your own"), the model is asked to end a small step with a marker line, the mod compacts between turns, then sends a resume message. Your recent instructions are saved to a file the summary points back to, and every compaction gets a keep-list instruction. Any input from you cancels a pending compaction. See its README for details and settings.
+
+## usage-guard
+- **Before**: you hit the 5-hour or weekly usage limit mid-task and the session stops with nothing saved about where it was.
+- **After**: at 97% the model is asked once to stop and save its state (progress notes, hand-off file); at 99% every tool is denied except saving ones (read/search, Write/Edit under your save folders, commands you whitelist). Needs a one-line `statusLine` setting; see its README.
 
 ## Install
 Requires a Claude Code version with plugin support (checked against 2.1.334).
@@ -24,11 +31,12 @@ Load one mod for a single session (flag listed in `claude --help`):
 
 Or add this repo as a local marketplace (`.claude-plugin/marketplace.json`) and install from it:
 
-    claude plugin marketplace add ./path/to/claude-code-mods
-    claude plugin install diff-oneline@claude-code-mods
-    claude plugin install compact-relay@claude-code-mods
+    claude plugin marketplace add ./path/to/save-my-project
+    claude plugin install diff-oneline@save-my-project
+    claude plugin install compact-relay@save-my-project
+    claude plugin install usage-guard@save-my-project
 
-If published on GitHub: `claude plugin marketplace add <owner>/<repo>`. The `marketplace add` / `install plugin@marketplace` forms come from `claude plugin --help`; I did not run the install step itself.
+From GitHub: `claude plugin marketplace add orionch/save-my-project`
 
 ## Tests
 From a mod folder:

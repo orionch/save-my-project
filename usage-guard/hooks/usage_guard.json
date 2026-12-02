@@ -1,0 +1,12 @@
+{
+  "_comment": "usage-guard settings. warn_pct: ask the model to save once per session and limit window. block_pct: deny every tool except saving ones. save_roots: extra folders Write/Edit may touch while blocked (~ and env vars allowed; ~/.claude/projects is always allowed). allow_cmd_regex: shell commands allowed while blocked. deny_cmd_regex: wins over allow_cmd_regex.",
+  "warn_pct": 97,
+  "block_pct": 99,
+  "five_hour_min_left_h": 2,
+  "stale_min": 30,
+  "allow_tools": ["Read", "Glob", "Grep", "TodoWrite", "SendMessage", "ListAgents", "ToolSearch", "Skill", "TaskStop"],
+  "write_tools": ["Write", "Edit", "MultiEdit", "NotebookEdit"],
+  "save_roots": [],
+  "allow_cmd_regex": [],
+  "deny_cmd_regex": []
+}
