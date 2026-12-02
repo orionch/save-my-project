@@ -1,0 +1,6 @@
+{
+  "name": "diff-oneline",
+  "version": "0.2.0",
+  "description": "Draws each tool row as one line (tool + description; errors and file changes in brief) and the Edit/Write diff as +added -removed. /tools switches to the full view.",
+  "types": "./contract/index.d.ts"
+}
