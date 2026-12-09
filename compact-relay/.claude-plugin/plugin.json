@@ -2,5 +2,8 @@
   "name": "compact-relay",
   "version": "0.1.0",
   "description": "In an unattended work session (the user handed off the job and left), compacts the context early between turns, and adds a keep-list instruction to every main-conversation compaction. The user's instructions are saved to a file.",
+  "author": {
+    "name": "orionch"
+  },
   "types": "./contract/index.d.ts"
 }

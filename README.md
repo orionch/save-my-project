@@ -46,8 +46,14 @@ From a mod folder:
 
 Results when this repo was assembled: diff-oneline 10 pass / 0 fail, compact-relay 63 pass / 0 fail. No `npm install` is needed; the test runner is built into Claude Code.
 
+usage-guard is plain Python (standard library only); its tests use pytest:
+
+    python -m pytest usage-guard/tests -q
+
+Result: 20 passed.
+
 ## License
 MIT, see [LICENSE](LICENSE).
 
 ## 한국어
-Claude Code 모드(플러그인) 모음입니다. `diff-oneline`은 도구 호출을 한 줄로 줄여 보여 주고 diff를 `+추가 -삭제`로 요약하며(`/tools`로 전체 보기 전환), `compact-relay`는 작업을 맡기고 자리를 비운 세션에서 문맥을 미리 압축하고 작업을 자동으로 이어 가게 합니다. 설치는 `claude --plugin-dir ./diff-oneline` 또는 로컬 마켓플레이스(`claude plugin marketplace add <경로>`)로 하고, 시험은 각 폴더에서 `claude plugin test .` 를 실행합니다.
+Claude Code 모드(플러그인) 모음입니다. `diff-oneline`은 도구 호출을 한 줄로 줄여 보여 주고 diff를 `+추가 -삭제`로 요약하며(`/tools`로 전체 보기 전환), `compact-relay`는 작업을 맡기고 자리를 비운 세션에서 문맥을 미리 압축하고 작업을 자동으로 이어 가게 합니다. 설치는 `claude --plugin-dir ./diff-oneline` 또는 로컬 마켓플레이스(`claude plugin marketplace add <경로>`)로 하고, 시험은 각 폴더에서 `claude plugin test .` 를 실행합니다. `usage-guard`는 사용량 한도 97%에서 모델에게 작업 상태를 저장하라고 한 번 알리고, 99%에서는 저장용 도구 말고는 모두 막습니다. 사용량 기록용 상태줄 스크립트를 `settings.json`의 `statusLine`에 등록해야 하며(자세한 내용은 `usage-guard/README.md`), 시험은 `python -m pytest usage-guard/tests -q` 입니다.

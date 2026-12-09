@@ -1,5 +1,8 @@
 {
   "name": "usage-guard",
   "version": "0.1.0",
-  "description": "Saves your work before the Claude Code usage limit: at 97% it asks the model to save its state, at 99% it blocks every tool except saving ones. Needs the bundled status line script."
+  "description": "Saves your work before the Claude Code usage limit: at 97% it asks the model to save its state, at 99% it blocks every tool except saving ones. Needs the bundled status line script.",
+  "author": {
+    "name": "orionch"
+  }
 }
